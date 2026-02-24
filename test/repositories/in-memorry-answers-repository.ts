@@ -17,4 +17,9 @@ export class InMemoryAnswersRepository implements AnswersRepository {
     const answer = this.items.find((item) => item.id.toString() === id)
     return answer || null
   }
+
+  async save(answer: Answer): Promise<void> {
+    const itemIndex = this.items.findIndex((item) => item.id === answer.id)
+    this.items[itemIndex] = answer
+  }
 }
